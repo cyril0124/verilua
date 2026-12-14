@@ -4,8 +4,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## Unreleased
 
+---
+
+## v5.0.0 - 2026-12-14
+
 ### 🐛 Fixed
 
+- **nosim**: `xmake run` reports a missing `nosim` build before starting the run instead of failing later inside `SignalDB`.
+- **libverilua**: `VL_POST_INIT_SCRIPT` and `verilua_init` failures now report through the backend fatal-error hook and exit with code 1 instead of panicking.
+- **libverilua**: Packed signals wider than 1024 bits can now be read and driven instead of hitting a fixed 32-word buffer limit.
+- **SVBuilder**: Referencing a parameterized sequence by bare `$(name)` now lists its declared `formal_args` and the expected `$(seq:name)(...)` syntax in the render error.
 - **callbacks**: `await_edge_hdl()` now wakes on multi-bit signal changes regardless of the new value, including changes confined to upper bits.
 - **scheduler**: Finished or removed tasks can now be restarted or replaced immediately with the same ID, without waiting for deferred cleanup.
 - **verilator**: SystemVerilog `final` blocks run before verilua `final {}` callbacks, matching VCS/iVerilog and the ordering required by IEEE 1800-2017 9.2.3.
@@ -47,6 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### ⚙️ Changed
 
+- **signal_db_gen**: Reduce signal collection overhead during AST traversal with hash-set module filters and pre-reserved vectors.
 - **Release packages**: Tagged releases provide versioned archives alongside unversioned archives for the existing latest-download links.
 - **CI packages**: Development package names include the UTC build date in `YYYYMMDD` format before the commit hash.
 - **wave_vpi**: Cache FSDB signal values across unchanged time intervals to reduce repeated reader seeks.
