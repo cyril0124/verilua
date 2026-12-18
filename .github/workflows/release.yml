@@ -45,9 +45,6 @@ jobs:
           echo "PACKAGE_NAME=${PACKAGE_NAME}" >> $GITHUB_ENV
 
           bash ./ci/package.sh ./artifact/${PACKAGE_NAME}.zip
-          if [ ${{ github.event_name }} == 'push' ]; then
-            bash ./ci/package.sh ./artifact/${PACKAGE_BASE}.zip
-          fi
 
       - name: Upload artifact
         if: github.event_name == 'workflow_dispatch'
@@ -223,9 +220,6 @@ jobs:
 
           bash ./ci/package.sh ./artifact/${PACKAGE_NAME}.zip
           unzip ./artifact/${PACKAGE_NAME}.zip -d ./artifact/${PACKAGE_NAME}_unzipped
-          if [ ${{ github.event_name }} == 'push' ]; then
-            bash ./ci/package.sh ./artifact/${PACKAGE_BASE}.zip
-          fi
 
       - name: Upload artifact
         if: github.event_name == 'workflow_dispatch'

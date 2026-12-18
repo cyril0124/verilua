@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## Unreleased
 
+### ⚙️ Changed
+
+- **Release packages**: Tagged releases publish only versioned platform archives (`verilua-x64-<os>-<tag>.zip`) and drop the unversioned archives.
+
 ---
 
 ## v5.0.0 - 2026-12-14
